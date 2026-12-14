@@ -96,7 +96,7 @@ flowchart TD
     PW["Password<br/>(validated: ≥ 6 characters,<br/>no three identical in a row)"] --> PAD["Pad to ≥ 64 bytes by repetition<br/>(a 6-char password → 66 bytes)"]
     PAD --> WK["working_key[j] = (padded[j] +<br/>((gv000C[j mod 64] mod 113) + 1)) mod 256"]
     WK --> KEY["keystream K[i] = (working_key[i mod L]<br/>mod 113) + 1,  L = len(padded)"]
-    KEY --> M0["message byte 0 → K[0]")
+    KEY --> M0["message byte 0 → K[0]"]
     KEY --> ML1["message byte L−1 → K[L−1]"]
     KEY --> ML["message byte L → K[0] again<br/>(period = L; 66 for the test password)"]
 ```
